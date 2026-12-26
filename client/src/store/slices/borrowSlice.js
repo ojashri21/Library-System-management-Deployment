@@ -106,7 +106,7 @@ export const fetchUserBorrowedBooks = () => async (dispatch) => {
     dispatch(borrowSlice.actions.fetchUserBorrowedBooksRequest());
 
     await axios
-        .get("https://library-system-management-deployment.onrender.com/api/v1/borrow/my-borrowed-books", {
+        .get("/api/v1/borrow/my-borrowed-books", {
             withCredentials: true,
         })
         .then((res) => {
@@ -132,7 +132,7 @@ export const fetchAllBorrowedBooks = () => async (dispatch) => {
     dispatch(borrowSlice.actions.fetchAllBorrowedBooksRequest());
 
     await axios
-        .get("https://library-system-management-deployment.onrender.com/api/v1/borrow/borrowed-books-by-users", {
+        .get("/api/v1/borrow/borrowed-books-by-users", {
             withCredentials: true,
         })
         .then((res) => {
@@ -159,7 +159,7 @@ export const recordBorrowBook = (email, id) => async (dispatch) => {
 
     await axios
         .post(
-            `https://library-system-management-deployment.onrender.com/api/v1/borrow/record-borrow-book/${id}`,
+            `/api/v1/borrow/record-borrow-book/${id}`,
             {email},
             {
                 withCredentials: true,
@@ -187,7 +187,7 @@ export const returnBorrowedBook = (email, id) => async (dispatch) => {
 
     await axios
         .put(
-            `https://library-system-management-deployment.onrender.com/api/v1/borrow/return-borrowed-book/${id}`,
+            `/api/v1/borrow/return-borrowed-book/${id}`,
             {email},
             {
                 withCredentials: true,
