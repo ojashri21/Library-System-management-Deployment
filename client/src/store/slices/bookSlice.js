@@ -63,7 +63,7 @@ const bookSlice = createSlice({
 export const fetchAllBooks = () => async(dispatch) => {
     dispatch(bookSlice.actions.fetchBooksRequest());
     await axios
-    .get("http://localhost:4000/api/v1/book/all", {
+    .get("https://library-system-management-deployment.onrender.com/api/v1/book/all", {
         withCredentials: true
     })
     .then((res) => {
@@ -77,7 +77,7 @@ export const fetchAllBooks = () => async(dispatch) => {
 export const addBook = (data) => async (dispatch) => {
     dispatch(bookSlice.actions.addBookRequest());
     await axios
-    .post("http://localhost:4000/api/v1/book/admin/add", data, {
+    .post("https://library-system-management-deployment.onrender.com/api/v1/book/admin/add", data, {
         withCredentials: true,
         headers: {
             "Content-Type": "application/json",
@@ -96,7 +96,7 @@ export const addBook = (data) => async (dispatch) => {
 export const deleteBook = (id) => async (dispatch) => {
     dispatch(bookSlice.actions.deleteBookRequest());
     await axios
-    .delete(`http://localhost:4000/api/v1/book/delete/${id}`, {
+    .delete(`https://library-system-management-deployment.onrender.com/api/v1/book/delete/${id}`, {
         withCredentials: true,
     })
     .then((res) => {
